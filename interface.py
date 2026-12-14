@@ -49,5 +49,11 @@ with mss.MSS() as sct:
 
         action = obstacle_position(obstacle, dino_y)
         speed = speedAdjust(start)
+        first_obs = obstacle[0] if len(obstacle) > 0 else None
+        second_obs = obstacle[1] if len(obstacle) > 1 else None
+        if (first_obs and second_obs):
+            gap = second_obs[0] - first_obs[0] - first_obs[2]
+            if (gap < speed*2):
+                speed += 20
         game_decision(dino[0], action, speed, dino_y)
 
