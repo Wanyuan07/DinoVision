@@ -38,7 +38,7 @@ with mss.MSS() as sct:
         dino, bird, cactus, dino_y = objects(contour)
         if not dino:
             miss += 1
-            print("dino not found")
+            # print("dino not found")
             if (miss > 15):
                 print("Game Over")
                 break
@@ -50,5 +50,4 @@ with mss.MSS() as sct:
         action = obstacle_position(obstacle, dino_y)
         speed = speedAdjust(start)
         game_decision(dino[0], action, speed, dino_y)
-        # print("dino:", dino, "dino_y:", dino_y, "obstacle:", obstacle[:1])
 
