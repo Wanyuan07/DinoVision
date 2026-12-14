@@ -4,8 +4,8 @@ py.PAUSE = 0
 
 def speedAdjust(start_time):
     elapsed = time.perf_counter() - start_time
-    change_speed = 73 + elapsed * 0.25
-    return min (150, change_speed)
+    change_speed = 65 + elapsed*1.25
+    return min (200, change_speed)
 
 def obstacle_position(obstacle, ground_y):
     obstacle_info = {}
@@ -14,7 +14,10 @@ def obstacle_position(obstacle, ground_y):
         if (o[3] > 33):
             obstacle_info[o] = ["cactus", "low"]
         else:
-            if (o[1] + o[3] > ground_y):
+            bird_pos = o[1] + o[3]
+            # print("bird point", bird_pos)
+            # print("dino", ground_y)
+            if (bird_pos > ground_y + 30):
                 obstacle_info[o] = ["bird", "low"]
             else:
                 obstacle_info[o] = ["bird", "high"]
@@ -22,12 +25,11 @@ def obstacle_position(obstacle, ground_y):
 
 def jump():
     py.keyDown('space')
-    py.sleep(0.09)
+    py.sleep(0.2)
     py.keyUp('space')
-    print(jump)
 def low():
     py.keyDown('down')
-    py.sleep(1)
+    py.sleep(0.5)
     py.keyUp('down')
 
 def game_decision(dino, action, speed, dino_y):
