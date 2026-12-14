@@ -30,7 +30,6 @@ def objects(contour):
             cactus[i-1][3] = max(cactus[i-1][3], cactus[i][3])
             cactus.pop(i)
         i -= 1
-    # print(f"cactus: {cactus}")
     if (ground_y == -1 and dino):
         ground_y = dino[0][1]
     return dino, bird, cactus, ground_y
