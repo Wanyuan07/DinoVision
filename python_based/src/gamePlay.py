@@ -4,7 +4,7 @@ py.PAUSE = 0
 
 def speedAdjust(start_time):
     elapsed = time.perf_counter() - start_time
-    change_speed = 65 + elapsed*1.2
+    change_speed = 65 + elapsed*1.3
     return min (200, change_speed)
 
 def obstacle_position(obstacle, ground_y):
