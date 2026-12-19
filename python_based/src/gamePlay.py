@@ -15,8 +15,6 @@ def obstacle_position(obstacle, ground_y):
             obstacle_info[o] = ["cactus", "low"]
         else:
             bird_pos = o[1] + o[3]
-            # print("bird point", bird_pos)
-            # print("dino", ground_y)
             if (bird_pos > ground_y + 40):
                 obstacle_info[o] = ["bird", "low"]
             elif (ground_y - 50 <= bird_pos <= ground_y + 40):
